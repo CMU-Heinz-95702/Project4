@@ -1,7 +1,7 @@
 # Project 4
-- **Assigned: Monday March 16**
-- **Task 1 Due: Monday March 23, 11:59pm**
-- **Task 2 Due: Monday April 6, 11:59pm**
+- **Assigned: Monday October 26**
+- **Task 1 Due: Monday November 2, 11:59pm**
+- **Task 2 Due: Monday November 16, 11:59pm**
 
 Assigned by Marty Barrett
 Please direct questions to Piazza. Only email a TA or Marty if absolutely needed.
@@ -46,7 +46,7 @@ e. A screenshot of the console output from section 1b.
 f. A screenshot of the console output from section 2c.
 
 **4.	Submit your document (only) to Canvas as a pdf by the Task 1 deadline.**  
-On Canvas, Project 4 Task 1 allows for only pdf uploads. Do not submit your code - that will be integrated into Task 2. 
+On Canvas, upload the pdf file only to Project 4 Task 1. Do not submit your code - that will be integrated into Task 2. 
 
 **Grading for Task 1:**  
 - Task 1 complete and submitted on time: Bonus 5 points
@@ -61,7 +61,7 @@ If you do not use the API submitted in Task 1 on time, you still get the 5 bonus
 Grace days **cannot** be used for Task 1.  Grace days, if you have some remaining, can be used for Tasks 2.
 
 **Banned APIs:** There are a number of APIs that have been used too often and are no longer interesting in this class.  Therefore, you **cannot** use any of the following:
-- anything related to Project 1 (flags, simple country data), but you can do something with more detailed country demographics or trends.
+- anything related to Project 1 (national parks, weather data)
 - Agify.io
 - Alpha Vantage
 - any beer API (choose by type, etc.)
@@ -129,9 +129,8 @@ d.	Replies to the Android application with an XML or JSON formatted response. Th
 
 **Use Servlets, not JAX-RS, for your web services.** Students have had issues deploying web applications built with JAX-RS to Docker Containers and a solution has not yet been found.
 
-**You will receive an invitation to join a GitHub Classroom assignment, where you'll deploy your web service.**
-
-e. The code files in this repo should be referenced from the Classroom assignment; if not, you can always just copy them (Dockerfile, .devcontainer.json, and build-and-run.sh).
+e. Follow the directions for Lab 3:
+**Deploy and test your web service on github Codespaces.**
 
 ##### 3. Handle error conditions
 Your application should test for and handle gracefully:
@@ -183,28 +182,13 @@ c. The dashboard displays **formatted** full logs.
 
 In order to deploy your web application to the cloud using Github Cloudspaces, first make sure you have the basics working.  
 
-a. Accept the Github Classroom Assignment that you have been given the URL for.  You will find a repository with:
+a. As in Lab 3, you'll need:
  - A `.devcontainer.json` and a `Dockerfile` which define how to create a Docker container, build a suitable software stack, and deploy the ROOT.war web application.
  - A ROOT.war file which, like in Lab 3, contains a web application that will deployed in the container.  This is a simple "Hello World!" application.
- - An identical copy of this `README.md`  
-
-b. Click the green <> Code dropdown button, select the Codespaces tab, then click on "Create codespace on master".
-
-c. Once the Codespace is running, the Terminal tab will show that Catalina (the Servlet container) is running.  You should also see a "1" next to the Ports tab.  Click on the Ports tab and you should see that port 8080 has been made available.  
-
-d. Mouse over the Local address item of the port 8080 line and you will find three icons.  The leftmost is to copy the URL of your deployed application, the middle one (a globe) is to launch that URL in a browser.  Clicking on the globe is a quick way to test your web service in a browswer.  The copy is useful to use the URL in your Android App.
-
-e. Click on the globe to confirm that the Hello World servlet is working.
-
-f. By default, the URL in (d) requires you to be authenticated with Github. To test in a browser, that is fine, but when accessing your web service from your Android app, the Android app will not be authenticated.  Therefore you must make the port visibility "Public".  To do this, right or control click on the word "Private" in the Visibility column, and change Port Visibility to "Public".  You will now be able to access the web service from your Android App or from an unauthenticated browser.
-
-g. Copy the URL and paste into an Incognito Chrome window to confirm that the Hello World web app can be reached without authentication.
-
-h. To deploy your own web service, create a ROOT.war like you did in Lab 3, upload or push the ROOT.war to your repository, and create a Codespace as has just been described.
 
 ### Writeup
 
-Because each student's distributed application will be different, you are responsible for making it clear to the TAs how you have met these requirements, and it is in your best interest to do so. You will lose points if you don't make it clear how you have met the requirements. Therefore, you must create a document describing how you have met each of the requirements (1 – 7) above (you do **not** need to document _3. Handle error conditions_.) Your writeup will guide the TAs in grading your application.  See the provided example ([Project4Task1Writeup.pdf](https://github.com/CMU-Heinz-95702/Project4/blob/master/docs/Project4-WriteUp.pdf)) for the content and style of this document (but note that you're not using Heroku, you'll be using Codespaces instead).
+Because each student's distributed application will be different, you are responsible for making it clear to the TAs how you have met these requirements, and it is in your best interest to do so. You will lose points if you don't make it clear how you have met the requirements. Therefore, you must create a document describing how you have met each of the requirements (1 – 7) above (you do **not** need to document _3. Handle error conditions_.) Your writeup will guide the TAs in grading your application.  See the provided example ([Project4Task1Writeup.pdf](https://github.com/CMU-Heinz-95702/Project4/blob/master/docs/Project4-WriteUp.pdf)) for the content and style of this document (but note that you're not using Heroku like in this old document, you'll be using Codespaces instead).
 
 Alternatively, instead of a document, you may submit a narrated screencast that includes the same information that would be in the writeup.
 
@@ -223,13 +207,19 @@ Be sure you meet the Documentation standards given in the first week of class, e
 All the following files should be left in your Github assignment repository.
 
 a. ROOT.war - This is your working web service.  
-b. Your IntelliJ IDEA project zip file.  Create this by using “File->Export To Zip File…”. You must export in this way and NOT just zip the project folders.  Your zip file should be clearly named to indicate this is your web service.  
+b. Your IntelliJ IDEA project zip file.  Install the [Project to Zip](https://plugins.jetbrains.com/plugin/26315-project-to-zip/versions/stable) plugin for Intellij. Do this by finding the Settings -> Plugins for Intellij.
+Then use “File->Export To Zip File…” to create the zip file for the project. You must export in this way and NOT just zip the project folders.  Your zip file should be clearly named to indicate this is your web service.  
 c. Your Android Studio project folder as a single zip file.  Your zip file should be clearly named to indicate this is your android app.  
 d. Your writeup document as a .pdf.  This file should be clearly named to indicate it is your writeup file.
 
 **You should only push / upload your writeup file as the very last step of submitting your project.  Once a TA sees that you have a writeup file, they will consider your project submitted and available for grading.**
 
-You do **not** have to submit anything to Canvas for Project 4 Task 1.
+For Project 4 Task 2, all of the deliverables should be on your github repo. You **must**:
+- keep your repo private
+- add your TA as a collaborator on your repo (use their github user id, which might be different than their Andrew id)
+- Fill out the Project 4 Task 2 quiz on Canvas. This simply asks for you github information.
+
+You do **not** have to submit code to Canvas for Project 4 Task 1, just the pdf.
 
 ---
 ### MongoDB
@@ -250,7 +240,7 @@ In this project, you are going to us nosql-database-as-a-service with MongoDB At
 Getting started:
 1. Create your account. Go to https://www.mongodb.com/atlas/database and create your own free account.
 2. Answer the "Tell us a few things..." questions however you like, but include Java as the preferred language.
-3. Choose to create a FREE shared cluster.
+3. Choose to create a FREE (M0) cluster.
 4. Accept the default settings and Create Cluster.
 5. In the Security Quickstart:
  - *How would you like to authenticate your connection?*  
@@ -261,7 +251,7 @@ Getting started:
  - If a popup window invites you to set up "Termination Protection", just "Close".  (You don't need that for this project.)
 6. Connect to the cluster.  
   a) Click on the Connect button.  
-  b) Select the MongoDB Drivers option, then choose the Driver as Java, use version 4.3 or later.  
+  b) Select the MongoDB Drivers option, then choose the Driver as Java, use mongodb-driver-sync 5.13 (any 5.x version should work).
   c) Select Include full driver code example. Click Copy to copy that code stub. For now, save that code in a file; later, you'll edit and paste into your application to connect to your MongoDB instance, but don't forget to replace your <password> with your database user‘s credentials (Note that when entering your password, any special characters are URL encoded; that's why a simple password is better here).  
   d) You will access this database in two ways:  
 	**For Task 1:** Create a simple Java application to demonstrate reading and writing to the database as described in Task 1 above.  
